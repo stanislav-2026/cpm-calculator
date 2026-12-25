@@ -1,0 +1,41 @@
+{
+  "name": "cpm-calculator",
+  "version": "1.0.0",
+  "description": "Solves CPM, campaign cost or impressions from the other two (modes cpm, cost, impressions) or compares two ad platforms by CPM, CTR, CPC, conversion rate and CPA (mode compare). Modes are mutually exclusive.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
+  "homepage": "https://staspirogov.pro/tools/cpm-calculator/",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cpm",
+    "cpc",
+    "ctr",
+    "advertising",
+    "marketing-calculator"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

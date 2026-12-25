@@ -1,0 +1,157 @@
+{
+  "percentUnit": "percentage points on 0..100 scale for rates, 3 means 3%",
+  "tolerance": {
+    "absolute": 0.000001,
+    "relative": 1e-9
+  },
+  "cases": [
+    {
+      "id": "CPM-01",
+      "input": {
+        "currency": "USD",
+        "mode": "cpm",
+        "cost": 500,
+        "impressions": 100000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "cpm": 5
+        }
+      }
+    },
+    {
+      "id": "CPM-02",
+      "input": {
+        "currency": "USD",
+        "mode": "cost",
+        "cpm": 5,
+        "impressions": 100000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "cost": 500
+        }
+      }
+    },
+    {
+      "id": "CPM-03",
+      "input": {
+        "currency": "USD",
+        "mode": "impressions",
+        "cpm": 5,
+        "cost": 500
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "impressions": 100000
+        }
+      }
+    },
+    {
+      "id": "CPM-04",
+      "input": {
+        "currency": "USD",
+        "mode": "compare",
+        "a": {
+          "cost": 500,
+          "impressions": 100000,
+          "clicks": 1000,
+          "conversions": 40
+        },
+        "b": {
+          "cost": 500,
+          "impressions": 40000,
+          "clicks": 800,
+          "conversions": 50
+        }
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "a": {
+            "cpm": 5,
+            "ctr_pct": 1,
+            "cpc": 0.5,
+            "cvr_pct": 4,
+            "cpa": 12.5
+          },
+          "b": {
+            "cpm": 12.5,
+            "ctr_pct": 2,
+            "cpc": 0.625,
+            "cvr_pct": 6.25,
+            "cpa": 10
+          },
+          "lower_cpa": "b"
+        }
+      }
+    },
+    {
+      "id": "CPM-05",
+      "input": {
+        "currency": "USD",
+        "mode": "compare",
+        "a": {
+          "cost": 500,
+          "impressions": 100000,
+          "clicks": 0,
+          "conversions": 0
+        },
+        "b": {
+          "cost": 500,
+          "impressions": 40000,
+          "clicks": 800,
+          "conversions": 50
+        }
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "a": {
+            "ctr_pct": 0,
+            "cpc": null,
+            "cvr_pct": null,
+            "cpa": null
+          },
+          "lower_cpa": null
+        },
+        "warnings": [
+          "INSUFFICIENT_DATA"
+        ]
+      }
+    },
+    {
+      "id": "CPM-06",
+      "input": {
+        "currency": "USD",
+        "mode": "cpm",
+        "cost": 500,
+        "impressions": 0
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "ZERO_DENOMINATOR"
+        }
+      }
+    },
+    {
+      "id": "CPM-07",
+      "input": {
+        "currency": "USD",
+        "mode": "impressions",
+        "cost": 500,
+        "cpm": 0
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "ZERO_DENOMINATOR"
+        }
+      }
+    }
+  ]
+}
